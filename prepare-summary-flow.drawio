@@ -1,0 +1,201 @@
+<mxfile host="app.diagrams.net" modified="2026-12-05T00:00:00.000Z" agent="Claude Code" version="24.0.0">
+  <diagram id="prepare-summary-case" name="1. prepare-summary-case (tạo case và tài liệu)">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title1" value="&lt;b&gt;Phần 1: prepare-summary-case&lt;/b&gt; — tạo hồ sơ case mới, rồi tự gọi phần chuẩn bị tài liệu &lt;i style=&quot;font-size:10px&quot;&gt;(PrepareSummaryCase.cs)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="700" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="&lt;b&gt;Gọi endpoint&lt;/b&gt;&lt;br&gt;prepare-summary-case" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dv" value="&lt;b&gt;1.&lt;/b&gt; Lấy &lt;b&gt;policy, khách hàng, sản phẩm&lt;/b&gt; từ Dataverse" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="200" y="80" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cid" value="&lt;b&gt;2.&lt;/b&gt; Tạo &lt;b&gt;caseId&lt;/b&gt;&lt;br&gt;&lt;code&gt;Guid.NewGuid()&lt;/code&gt;&lt;br&gt;UUID mới mỗi request" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="420" y="80" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="tot" value="&lt;b&gt;3.&lt;/b&gt; Đếm &lt;b&gt;totalCase&lt;/b&gt;&lt;br&gt;Số case hiện có cùng &lt;b&gt;PolicyNumber&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="620" y="80" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cnum" value="&lt;b&gt;4.&lt;/b&gt; Tạo &lt;b&gt;caseNumber&lt;/b&gt;&lt;br&gt;&lt;code&gt;$&quot;CASE-{totalCase + 1:D2}&quot;&lt;/code&gt;&lt;br&gt;CASE-01, CASE-02... (không phải UUID)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="830" y="80" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ins" value="&lt;b&gt;5.&lt;/b&gt; Insert &lt;b&gt;Case&lt;/b&gt;&lt;br&gt;caseId gán vào &lt;b&gt;Case.Id&lt;/b&gt; (caseId, caseNumber tạo trước bước này)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="80" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="chk" value="&lt;b&gt;6.&lt;/b&gt; Khởi tạo &lt;b&gt;checklist&lt;/b&gt; cùng dữ liệu ban đầu, lưu&lt;br&gt;caseId là khóa liên kết checklist và tài liệu" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="80" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="call" value="&lt;b&gt;7.&lt;/b&gt; Endpoint tự gọi &lt;b&gt;phần chuẩn bị tài liệu&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="260" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="docsvc" value="&lt;b&gt;8.&lt;/b&gt; Lấy tài liệu từ &lt;b&gt;DocumentService&lt;/b&gt; (&lt;code&gt;document/getAll&lt;/code&gt; theo policy number) kèm &lt;b&gt;SAS URL&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="230" y="260" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ipos" value="&lt;b&gt;9.&lt;/b&gt; Lấy &lt;b&gt;voice recording&lt;/b&gt; từ &lt;b&gt;IPOS&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="470" y="260" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cdv" value="&lt;b&gt;10.&lt;/b&gt; Tạo &lt;b&gt;CaseDocument / CaseDocumentVersion&lt;/b&gt; bằng cách ghép &lt;b&gt;FormId&lt;/b&gt; với category của checklist" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="670" y="260" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="sas" value="&lt;b&gt;11.&lt;/b&gt; &lt;b&gt;ParseSasUrl&lt;/b&gt; tách container nguồn và đường dẫn blob; lưu vào &lt;b&gt;CaseDocumentVersion.StorageUri&lt;/b&gt; trong database" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="940" y="260" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="copy" value="&lt;b&gt;12.&lt;/b&gt; Copy blob sang container &lt;code&gt;ai-underwriting&lt;/code&gt;&lt;br&gt;&lt;b&gt;đang bị comment&lt;/b&gt; (không chạy)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="450" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="lb" value="Có cấu hình&lt;br&gt;&lt;b&gt;LocalBackupPath&lt;/b&gt;?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="300" y="440" width="180" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="local" value="&lt;b&gt;13.&lt;/b&gt; Tải file qua &lt;b&gt;SAS URL&lt;/b&gt;, lưu bản sao vào &lt;b&gt;ổ đĩa local&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="450" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="resp" value="&lt;b&gt;14.&lt;/b&gt; Trả về&lt;br&gt;&lt;code&gt;Response(caseId, caseNumber)&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="770" y="450" width="210" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="Kết thúc" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="470" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="noteRace" value="&lt;b&gt;Điểm cần lưu ý: cách tạo caseNumber chưa an toàn&lt;/b&gt;&lt;br&gt;Khi có hai request đồng thời cho cùng policy, cả hai có thể cùng đếm ra một &lt;b&gt;totalCase&lt;/b&gt; và cùng tạo &lt;b&gt;CASE-02&lt;/b&gt;. Cấu hình entity &lt;b&gt;không thấy unique index&lt;/b&gt; cho CaseNumber nên database cũng không chặn trùng. Nếu một case bị xóa, phép đếm có thể &lt;b&gt;tái sử dụng số cũ&lt;/b&gt;.&lt;br&gt;&lt;b&gt;Đề xuất:&lt;/b&gt; nếu phải duy nhất, tạo sequence/atomic counter theo policy ở DB và thêm unique trên cặp (PolicyNumber, CaseNumber)." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="250" width="620" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="noteCopy" value="&lt;b&gt;Hệ quả bước 12 và 13&lt;/b&gt;&lt;br&gt;Vì copy blob bị comment nên tài liệu có thể vẫn nằm ở container nguồn, ví dụ &lt;code&gt;documentservice&lt;/code&gt;. Lưu bản sao local (khi có &lt;b&gt;LocalBackupPath&lt;/b&gt;) &lt;b&gt;không đồng nghĩa&lt;/b&gt; đã copy vào &lt;code&gt;ai-underwriting&lt;/code&gt;. Endpoint &lt;code&gt;/list-document-ocr&lt;/code&gt; trả metadata đã ghi vào database từ luồng này, không tự dò Azure." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="440" width="620" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="noteOrder" value="&lt;b&gt;Giả định về thứ tự&lt;/b&gt;&lt;br&gt;Thứ tự giữa &quot;gọi phần chuẩn bị tài liệu&quot; (bước 7–13) và &quot;trả Response&quot; (bước 14) vẽ theo trình tự mô tả, &lt;b&gt;chưa xác nhận chắc chắn&lt;/b&gt; từ nội dung đã xem. Các bước 8–13 lấy từ mô tả luồng chuẩn bị tài liệu của &lt;i&gt;PrepareSummaryCase.cs&lt;/i&gt;." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="600" width="700" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="noteConf" value="&lt;b&gt;Độ tin cậy: 98%&lt;/b&gt; (phần tạo caseId/caseNumber)&lt;br&gt;Dựa trên code endpoint và cấu hình entity; chưa kiểm tra ràng buộc ở database đang chạy. &lt;b&gt;Human security review is required before merge or deployment.&lt;/b&gt;" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="760" y="600" width="460" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="start" target="dv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="dv" target="cid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="cid" target="tot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="tot" target="cnum">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="cnum" target="ins">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="ins" target="chk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="chk" target="call">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="call" target="docsvc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="docsvc" target="ipos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="ipos" target="cdv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="cdv" target="sas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#666666;" edge="1" parent="1" source="sas" target="copy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;dashed=1;strokeColor=#666666;" edge="1" parent="1" source="copy" target="lb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#82b366;fontColor=#2d7600;" edge="1" parent="1" source="lb" target="local">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=1;strokeColor=#b85450;fontColor=#b85450;" edge="1" parent="1" source="lb" target="resp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="local" target="resp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="resp" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="prepare-summary-document" name="2. prepare-summary-document (ghép tài liệu bằng AI)">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title2" value="&lt;b&gt;Phần 2: prepare-summary-document&lt;/b&gt; — ghép tài liệu với khách hàng cho một case đã tồn tại &lt;i style=&quot;font-size:10px&quot;&gt;(PrepareSummaryDocument.cs)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="800" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="&lt;b&gt;Gọi endpoint&lt;/b&gt;&lt;br&gt;prepare-summary-document&lt;br&gt;Nhận &lt;b&gt;CaseId&lt;/b&gt; và &lt;b&gt;PolicyNumber&lt;/b&gt; của một case đã tồn tại" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="20" y="90" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="Case&lt;br&gt;tồn tại?" style="rhombus;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="260" y="85" width="150" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="err" value="Dừng, trả lỗi&lt;br&gt;(case không tồn tại)" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="250" y="260" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;1.&lt;/b&gt; Lấy &lt;b&gt;khách hàng&lt;/b&gt; và &lt;b&gt;tài liệu&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="450" y="90" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;2.&lt;/b&gt; Dùng &lt;b&gt;AI agent&lt;/b&gt; ghép tài liệu với khách hàng (theo &lt;b&gt;ContactId&lt;/b&gt; và &lt;b&gt;FormId&lt;/b&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="680" y="90" width="250" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="&lt;b&gt;3.&lt;/b&gt; Thêm &lt;b&gt;voice recording&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="960" y="90" width="180" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="&lt;b&gt;4.&lt;/b&gt; Tạo &lt;b&gt;CaseDocument / CaseDocumentVersion&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="90" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="&lt;b&gt;5.&lt;/b&gt; Copy file sang &lt;b&gt;blob đích&lt;/b&gt;&lt;br&gt;(đoạn copy &lt;b&gt;đang bật&lt;/b&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="90" width="210" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="Kết thúc" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1670" y="115" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="rel" value="&lt;b&gt;Quan hệ giữa hai endpoint&lt;/b&gt;&lt;br&gt;prepare-summary-document cần &lt;b&gt;CaseId có sẵn&lt;/b&gt;, nên về mặt dữ liệu case phải tồn tại trước. Nhưng prepare-summary-case &lt;b&gt;đã gọi logic tạo tài liệu của chính nó&lt;/b&gt;; vì thế gọi thêm prepare-summary-document cho cùng case &lt;b&gt;có thể tạo tài liệu trùng&lt;/b&gt;, chứ không chỉ &quot;hoàn tất bước còn thiếu&quot;." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="20" y="380" width="440" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="diff" value="&lt;b&gt;Khác biệt&lt;/b&gt;&lt;br&gt;• Cách gán tài liệu: endpoint case nhóm theo &lt;b&gt;FormId&lt;/b&gt;; endpoint document dùng AI ghép theo &lt;b&gt;ContactId&lt;/b&gt; và &lt;b&gt;FormId&lt;/b&gt;.&lt;br&gt;• Copy sang blob: ở endpoint case &lt;b&gt;đang bị comment&lt;/b&gt;; ở endpoint document &lt;b&gt;đang bật&lt;/b&gt;.&lt;br&gt;• Endpoint document kiểm tra case tồn tại nhưng &lt;b&gt;chưa thấy kiểm tra PolicyNumber trong request có khớp với policy của case&lt;/b&gt; hay không." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="490" y="380" width="440" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="sum" value="&lt;b&gt;Tóm lại&lt;/b&gt;&lt;br&gt;Muốn tạo mới case và tài liệu theo mapping trực tiếp: dùng &lt;b&gt;prepare-summary-case&lt;/b&gt;.&lt;br&gt;Muốn ghép tài liệu với khách hàng bằng AI cho một case đã tồn tại: dùng &lt;b&gt;prepare-summary-document&lt;/b&gt;; cần xác nhận rõ nó là luồng &lt;b&gt;thay thế&lt;/b&gt; hay &lt;b&gt;bổ sung&lt;/b&gt; để tránh tạo trùng tài liệu." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="960" y="380" width="440" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="conf" value="&lt;b&gt;Giả định và độ tin cậy&lt;/b&gt;&lt;br&gt;Giả định: hai endpoint thuộc cùng quy trình underwriting.&lt;br&gt;&lt;b&gt;Confidence: 97%&lt;/b&gt;, dựa trên cách gọi và logic hiện có; chưa xác nhận hợp đồng workflow bên ngoài.&lt;br&gt;Nếu thay đổi phân quyền endpoint, cần &lt;b&gt;human security review before merge or deployment&lt;/b&gt;." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="380" width="440" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="a0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="start" target="d1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#82b366;fontColor=#2d7600;" edge="1" parent="1" source="d1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#b85450;fontColor=#b85450;" edge="1" parent="1" source="d1" target="err">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="s5" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="s6" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
