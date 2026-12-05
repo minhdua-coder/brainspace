@@ -1,0 +1,151 @@
+<mxfile host="app.diagrams.net" modified="2026-12-05T00:00:00.000Z" agent="Claude Code" version="24.0.0">
+  <diagram id="architecture" name="Kiến trúc tổng quan">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1950" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Kiến trúc tổng quan: giao tiếp giữa bên gọi, Case Summary API, dữ liệu bên ngoài và nơi lưu trữ&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="20" y="5" width="1200" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="bgClients" value="Bên gọi (clients)" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;dashed=1;fillColor=#fafafa;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="10" y="50" width="270" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="bgApi" value="Case Summary API (.NET)" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;dashed=1;fillColor=#f5f9ff;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="320" y="50" width="380" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="bgExt" value="Hệ thống/dịch vụ bên ngoài (API ngoài)" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;dashed=1;fillColor=#fffaf2;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="740" y="50" width="1170" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="bgStore" value="Lưu trữ và hạ tầng" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;dashed=1;fillColor=#f6fbf5;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="740" y="340" width="1170" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="wf" value="&lt;b&gt;Workflow bên ngoài&lt;/b&gt;&lt;br&gt;gọi các endpoint &lt;code&gt;/api/v1/workflows/underwriting/...&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="30" y="120" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="&lt;b&gt;Bên gọi API&lt;/b&gt;&lt;br&gt;đọc danh sách tài liệu OCR của case" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="30" y="270" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp" value="&lt;b&gt;MCP client / AI agent&lt;/b&gt;&lt;br&gt;gọi MCP tool qua &lt;code&gt;/mcp&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="30" y="390" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&lt;code&gt;prepare-summary-case&lt;/code&gt;&lt;br&gt;tạo case, checklist và chuẩn bị tài liệu (12 bước)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="100" width="340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="&lt;code&gt;prepare-summary-document&lt;/code&gt;&lt;br&gt;ghép tài liệu với khách hàng bằng AI cho case đã có" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="185" width="340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="&lt;code&gt;GET /api/v1/cases/{caseId}/list-document-ocr&lt;/code&gt;&lt;br&gt;trả metadata tài liệu từ database" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="270" width="340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="&lt;b&gt;MCP tool&lt;/b&gt; &lt;code&gt;ocr_cccd&lt;/code&gt;&lt;br&gt;trích xuất thông tin CCCD từ ảnh bằng model AI" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="355" width="340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="&lt;b&gt;MCP tool&lt;/b&gt; &lt;code&gt;update_document_extraction_result&lt;/code&gt;&lt;br&gt;lưu kết quả trích xuất (SaveDataTool)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="340" y="440" width="340" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="&lt;b&gt;Logging&lt;/b&gt;: AIA logging middleware + Serilog + tracing" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#666666;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="525" width="340" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dv" value="&lt;b&gt;Microsoft Dataverse&lt;/b&gt;&lt;br&gt;policy, khách hàng, sản phẩm, claim history, policy history, financial assessment" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="760" y="100" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ds" value="&lt;b&gt;DocumentService&lt;/b&gt;&lt;br&gt;&lt;code&gt;document/getAll&lt;/code&gt;: danh sách tài liệu theo policy và SAS URL" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="980" y="100" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ipos" value="&lt;b&gt;IPOS&lt;/b&gt;&lt;br&gt;voice recording" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="100" width="200" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="fo" value="&lt;b&gt;Azure Foundry&lt;/b&gt;&lt;br&gt;model OCR CCCD (nhận ảnh, prompt, JSON schema)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="100" width="220" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ag" value="&lt;b&gt;AI agent&lt;/b&gt;&lt;br&gt;ghép tài liệu với khách hàng theo ContactId và FormId" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="100" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;Database của API&lt;/b&gt;&lt;br&gt;Case, checklist, CaseDocument, CaseDocumentVersion (StorageUri), DocumentType" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="760" y="390" width="210" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="blob" value="&lt;b&gt;Azure Blob Storage&lt;/b&gt;&lt;br&gt;container nguồn: &lt;code&gt;documentservice&lt;/code&gt;&lt;br&gt;container đích: &lt;code&gt;ai-underwriting&lt;/code&gt;&lt;br&gt;file được truy cập bằng SAS URL" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="390" width="300" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="local" value="&lt;b&gt;Ổ đĩa local&lt;/b&gt;&lt;br&gt;thư mục &lt;code&gt;LocalBackupPath&lt;/code&gt; theo CaseId, kèm file mapping" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="390" width="170" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="gray" value="&lt;b&gt;Graylog&lt;/b&gt;&lt;br&gt;nhận log qua UDP" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="390" width="160" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="logf" value="&lt;b&gt;File log local&lt;/b&gt;&lt;br&gt;&lt;code&gt;logs/ai_underwriting_summary/api/...txt&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1720" y="390" width="170" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="gọi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontColor=#555555;" edge="1" parent="1" source="wf" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="có thể gọi sau" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontColor=#555555;dashed=1;" edge="1" parent="1" source="wf" target="e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="gọi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontColor=#555555;" edge="1" parent="1" source="app" target="e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="gọi tool" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontColor=#555555;" edge="1" parent="1" source="mcp" target="e4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="gọi tool" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontColor=#555555;" edge="1" parent="1" source="mcp" target="e5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x1" value="policy, khách hàng, sản phẩm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;fontColor=#3b5b8c;" edge="1" parent="1" source="e1" target="dv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x2" value="tài liệu + SAS URL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;fontColor=#3b5b8c;" edge="1" parent="1" source="e1" target="ds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x3" value="voice recording" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;fontColor=#3b5b8c;" edge="1" parent="1" source="e1" target="ipos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x4" value="ghi case, checklist, tài liệu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#82b366;fontColor=#2d7600;" edge="1" parent="1" source="e1" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x5" value="tải file qua SAS URL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#d79b00;fontColor=#9a6700;" edge="1" parent="1" source="e1" target="blob">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x6" value="copy sang ai-underwriting: đang comment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#d79b00;fontColor=#9a6700;dashed=1;" edge="1" parent="1" source="e1" target="blob">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="x7" value="backup nếu có LocalBackupPath" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#d79b00;fontColor=#9a6700;" edge="1" parent="1" source="e1" target="local">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="y1" value="ghép tài liệu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;fontColor=#3b5b8c;" edge="1" parent="1" source="e2" target="ag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="y2" value="ghi CaseDocument/Version" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#82b366;fontColor=#2d7600;" edge="1" parent="1" source="e2" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="y3" value="copy sang blob đích (đang bật)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#d79b00;fontColor=#9a6700;" edge="1" parent="1" source="e2" target="blob">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="z1" value="đọc metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#82b366;fontColor=#2d7600;" edge="1" parent="1" source="e3" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w1" value="ảnh + prompt + schema" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6c8ebf;fontColor=#3b5b8c;" edge="1" parent="1" source="e4" target="fo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w2" value="tải ảnh theo documentPath" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#d79b00;fontColor=#9a6700;" edge="1" parent="1" source="e4" target="blob">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w3" value="đọc cấu hình DocumentType (suy ra)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#82b366;fontColor=#2d7600;dashed=1;" edge="1" parent="1" source="e4" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v1" value="lưu kết quả (suy ra)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#82b366;fontColor=#2d7600;dashed=1;" edge="1" parent="1" source="e5" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" value="UDP (chưa xác minh)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontColor=#555555;dashed=1;" edge="1" parent="1" source="e6" target="gray">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" value="ghi file" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#666666;fontColor=#555555;" edge="1" parent="1" source="e6" target="logf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;Chú giải và giả định&lt;/b&gt;&lt;br&gt;• Mũi tên xanh dương: gọi dịch vụ bên ngoài; xanh lá: đọc/ghi database; cam: truy cập file (blob/local); xám: bên gọi và logging. &lt;b&gt;Nét đứt&lt;/b&gt; = bước đang bị comment, chưa xác minh hoặc suy ra từ ngữ cảnh.&lt;br&gt;• Sơ đồ chỉ dựa trên các mô tả đã xem; &lt;b&gt;không phải tài liệu kiến trúc chính thức&lt;/b&gt;. Chưa rõ giao thức/xác thực của từng kết nối, loại database cụ thể, và bên nào gọi endpoint workflow.&lt;br&gt;• &lt;code&gt;prepare-summary-case&lt;/code&gt; và &lt;code&gt;prepare-summary-document&lt;/code&gt; không gọi trực tiếp lẫn nhau; gọi cả hai cho cùng case có nguy cơ tạo tài liệu trùng.&lt;br&gt;• Luồng xử lý dữ liệu định danh (CCCD): cần AppSec review và threat modelling; &lt;b&gt;human security review is required before merge or deployment&lt;/b&gt;." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="10" y="610" width="1900" height="150" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
