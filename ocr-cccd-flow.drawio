@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net" modified="2026-12-05T00:00:00.000Z" agent="Claude Code" version="24.0.0">
+  <diagram id="ocr-cccd" name="MCP tool ocr_cccd">
+    <mxGraphModel dx="1400" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="start" value="&lt;b&gt;Gọi MCP tool ocr_cccd&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:10px&quot;&gt;OCRTool.cs:19&lt;/i&gt;&lt;br&gt;Đầu vào: &lt;b&gt;caseDocumentId&lt;/b&gt; (ID tài liệu), &lt;b&gt;documentPath&lt;/b&gt; (đường dẫn ảnh trong cloud storage), &lt;b&gt;documentTypeCode&lt;/b&gt; (mã loại tài liệu)" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="230" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2" value="&lt;b&gt;2.&lt;/b&gt; Lấy cấu hình loại tài liệu&lt;br&gt;&lt;i style=&quot;font-size:10px&quot;&gt;OCRToolService.cs:27&lt;/i&gt;&lt;br&gt;Tìm &lt;b&gt;DocumentType&lt;/b&gt; theo &lt;b&gt;documentTypeCode&lt;/b&gt;, lấy Description, Instructions, UserPrompt, OutputSchemaJson" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="80" width="240" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d1" value="Tìm thấy&lt;br&gt;loại tài liệu?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="570" y="90" width="150" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="err1" value="Trả về lỗi&lt;br&gt;(không tìm thấy loại tài liệu)" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="260" width="170" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3" value="&lt;b&gt;3.&lt;/b&gt; Tải ảnh và gọi AI&lt;br&gt;&lt;i style=&quot;font-size:10px&quot;&gt;FoundryAIClient.cs:26&lt;/i&gt;&lt;br&gt;Tải ảnh từ cloud storage, xác định MIME type, gửi ảnh + prompt + schema tới model trong &lt;b&gt;Azure Foundry&lt;/b&gt;. Kết quả theo JSON schema của &lt;code&gt;OcrAgentResult&amp;lt;CccdExtractedFields&amp;gt;&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="770" y="70" width="280" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="d2" value="Kết quả chứa&lt;br&gt;&lt;b&gt;Error&lt;/b&gt;?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="90" width="150" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fail" value="&lt;b&gt;4.&lt;/b&gt; Trả về&lt;br&gt;&lt;b&gt;ApiResponse.Fail&lt;/b&gt;" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="260" width="150" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ok" value="&lt;b&gt;4.&lt;/b&gt; Trả về&lt;br&gt;&lt;b&gt;ApiResponse.Ok&lt;/b&gt;&lt;br&gt;(kèm ExtractionResult)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="90" width="170" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="end" value="Kết thúc" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="120" width="100" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="noteData" value="&lt;b&gt;Dữ liệu trả về&lt;/b&gt;&lt;br&gt;&lt;b&gt;ExtractionResult&lt;/b&gt; có thể chứa IdNumber, FullName, DateOfBirth, Gender, DateOfExpiry, PlaceOfResidence (&lt;i&gt;CccdExtractedFields.cs:7&lt;/i&gt;). Mỗi trường có Key, Label, Value, Confidence; các giá trị có thể không có.&lt;br&gt;Kết quả còn có Status, Evaluation, Warnings, Error. &lt;b&gt;Evaluation do model trả về, không chứng minh giấy tờ thật hay danh tính đã được xác minh.&lt;/b&gt;" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="260" width="420" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="noteDataLink" style="endArrow=none;dashed=1;html=1;strokeColor=#d6b656;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="noteData" target="ok"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="noteSave" value="&lt;b&gt;Lưu ý: không lưu vào database&lt;/b&gt;&lt;br&gt;Dù thông báo thành công nói &quot;result updated&quot;, luồng ocr_cccd đã kiểm tra &lt;b&gt;không lưu kết quả vào database&lt;/b&gt;. caseDocumentId được truyền vào request nhưng không dùng để ghi kết quả. Việc lưu là chức năng riêng của &lt;b&gt;update_document_extraction_result&lt;/b&gt; trong &lt;i&gt;SaveDataTool.cs:27&lt;/i&gt;." style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="290" y="380" width="460" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="noteAssume" value="&lt;b&gt;Giả định &amp;amp; bảo mật&lt;/b&gt;&lt;br&gt;Mô tả dựa trên mã hiện tại, chưa gọi thử model hay storage; không có dữ liệu để tính khoảng tin cậy định lượng. Vì luồng xử lý dữ liệu định danh, cần AppSec review, threat modelling và xác nhận quy định dữ liệu áp dụng. &lt;b&gt;Human security review is required before merge or deployment.&lt;/b&gt;" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=8;spacingRight=8;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="790" y="380" width="460" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="start" target="s2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="s2" target="d1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#82b366;fontColor=#2d7600;" edge="1" parent="1" source="d1" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#b85450;fontColor=#b85450;" edge="1" parent="1" source="d1" target="err1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="s3" target="d2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#b85450;fontColor=#b85450;" edge="1" parent="1" source="d2" target="fail"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#82b366;fontColor=#2d7600;" edge="1" parent="1" source="d2" target="ok"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;" edge="1" parent="1" source="ok" target="end"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
