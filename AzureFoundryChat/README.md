@@ -1,0 +1,33 @@
+# Azure Foundry Chat
+
+Ứng dụng desktop (.NET 8 + WPF) đơn giản để chat với model triển khai trên **Azure AI Foundry / Azure OpenAI**.
+
+## Tính năng
+- Giao diện chat: bong bóng tin nhắn, trả lời dạng **streaming**, nút **Dừng**, **Xóa chat**.
+  `Enter` = gửi, `Shift+Enter` = xuống dòng.
+- Màn hình **Cài đặt**: `API URL`, `Model`, `API Key` (+ `API Version`) và nút **Test connection**.
+- Cấu hình lưu tại `%APPDATA%\AzureFoundryChat\settings.json`; API Key được mã hóa bằng Windows DPAPI.
+
+## Cách nhập API URL
+| Bạn nhập | URL thực tế được gọi |
+|---|---|
+| `https://<res>.openai.azure.com` | `.../openai/deployments/<Model>/chat/completions?api-version=<ver>` |
+| `https://<res>.openai.azure.com/openai/v1` | `.../openai/v1/chat/completions` (Model gửi trong body) |
+| `https://<res>.services.ai.azure.com` | `.../models/chat/completions?api-version=2024-05-01-preview` (Model gửi trong body) |
+| URL đầy đủ có `/chat/completions` | dùng nguyên URL |
+
+Xác thực bằng header `api-key`. Với Azure OpenAI, **Model** chính là *tên deployment*.
+
+## Chạy
+Yêu cầu Windows + [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+```bash
+cd AzureFoundryChat
+dotnet run
+```
+Lần đầu chạy app tự mở màn hình Cài đặt; nhập thông tin, bấm **Test connection**, rồi **Lưu**.
+
+## Cấu trúc
+- `Services/AzureFoundryClient.cs` – gọi API (streaming SSE, test kết nối, dựng URL)
+- `Services/SettingsStore.cs` – đọc/ghi cấu hình
+- `MainWindow.*` – giao diện chat; `SettingsWindow.*` – giao diện cài đặt
