@@ -3,12 +3,15 @@
 Ứng dụng desktop (.NET 10 + WPF) đơn giản để chat với model triển khai trên **Azure AI Foundry / Azure OpenAI**.
 
 ## Tính năng
-- Giao diện chat: bong bóng tin nhắn, trả lời dạng **streaming**, nút **Dừng**, **Xóa chat**.
+- Giao diện chat: bong bóng tin nhắn, trả lời dạng **streaming**, nút **Dừng**, **Xóa hội thoại**.
   `Enter` = gửi, `Shift+Enter` = xuống dòng.
 - Tin nhắn của model được **render markdown**: **in đậm**, *nghiêng*, ~~gạch ngang~~, `code` inline, tiêu đề, danh sách,
   trích dẫn, bảng, link (mở bằng trình duyệt) và **block code** có tên ngôn ngữ + nút *Sao chép*.
   Block ```` ```json ```` (hoặc JSON tự nhận diện) được tô màu, JSON một dòng được tự xuống dòng/thụt lề.
 - Màn hình **Cài đặt**: `API URL`, `Model`, `API Key` (+ `API Version`) và nút **Test connection**.
+- **Lịch sử hội thoại** được lưu tự động và giữ lại sau khi tắt app: danh sách bên trái, nút **＋ Cuộc trò chuyện mới**,
+  chuột phải để xóa. Mỗi hội thoại là một file JSON tại `%APPDATA%\AzureFoundryChat\conversations\<id>.json`
+  (ghi sau khi gửi câu hỏi và khi model trả lời xong). Tiêu đề lấy từ câu hỏi đầu tiên.
 - Cấu hình lưu tại `%APPDATA%\AzureFoundryChat\settings.json`; API Key được mã hóa bằng Windows DPAPI.
 
 ## Cách nhập API URL
@@ -33,5 +36,6 @@ Lần đầu chạy app tự mở màn hình Cài đặt; nhập thông tin, b�
 ## Cấu trúc
 - `Services/AzureFoundryClient.cs` – gọi API (streaming SSE, test kết nối, dựng URL)
 - `Services/SettingsStore.cs` – đọc/ghi cấu hình
+- `Services/ConversationStore.cs`, `Models/Conversation.cs` – lưu/đọc lịch sử hội thoại
 - `Services/MarkdownRenderer.cs`, `Services/JsonHighlighter.cs`, `Controls/MarkdownViewer.cs` – render markdown / JSON
 - `MainWindow.*` – giao diện chat; `SettingsWindow.*` – giao diện cài đặt
