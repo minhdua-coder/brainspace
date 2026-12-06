@@ -21,6 +21,9 @@ public class ChatMessage : INotifyPropertyChanged
 
     public bool IsUser => Role == "user";
 
+    /// <summary>Chỉ tin trả lời của model (không phải lỗi) mới render markdown.</summary>
+    public bool UseMarkdown => !IsUser && !IsError;
+
     public event PropertyChangedEventHandler? PropertyChanged;
     private void OnPropertyChanged([CallerMemberName] string? name = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));

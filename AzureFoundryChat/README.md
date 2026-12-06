@@ -5,6 +5,9 @@
 ## Tính năng
 - Giao diện chat: bong bóng tin nhắn, trả lời dạng **streaming**, nút **Dừng**, **Xóa chat**.
   `Enter` = gửi, `Shift+Enter` = xuống dòng.
+- Tin nhắn của model được **render markdown**: **in đậm**, *nghiêng*, ~~gạch ngang~~, `code` inline, tiêu đề, danh sách,
+  trích dẫn, bảng, link (mở bằng trình duyệt) và **block code** có tên ngôn ngữ + nút *Sao chép*.
+  Block ```` ```json ```` (hoặc JSON tự nhận diện) được tô màu, JSON một dòng được tự xuống dòng/thụt lề.
 - Màn hình **Cài đặt**: `API URL`, `Model`, `API Key` (+ `API Version`) và nút **Test connection**.
 - Cấu hình lưu tại `%APPDATA%\AzureFoundryChat\settings.json`; API Key được mã hóa bằng Windows DPAPI.
 
@@ -30,4 +33,5 @@ Lần đầu chạy app tự mở màn hình Cài đặt; nhập thông tin, b�
 ## Cấu trúc
 - `Services/AzureFoundryClient.cs` – gọi API (streaming SSE, test kết nối, dựng URL)
 - `Services/SettingsStore.cs` – đọc/ghi cấu hình
+- `Services/MarkdownRenderer.cs`, `Services/JsonHighlighter.cs`, `Controls/MarkdownViewer.cs` – render markdown / JSON
 - `MainWindow.*` – giao diện chat; `SettingsWindow.*` – giao diện cài đặt
