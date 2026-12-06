@@ -1,6 +1,6 @@
 # Azure Foundry Chat
 
-Ứng dụng desktop (.NET 8 + WPF) đơn giản để chat với model triển khai trên **Azure AI Foundry / Azure OpenAI**.
+Ứng dụng desktop (.NET 10 + WPF) đơn giản để chat với model triển khai trên **Azure AI Foundry / Azure OpenAI**.
 
 ## Tính năng
 - Giao diện chat: bong bóng tin nhắn, trả lời dạng **streaming**, nút **Dừng**, **Xóa chat**.
@@ -19,7 +19,7 @@
 Xác thực bằng header `api-key`. Với Azure OpenAI, **Model** chính là *tên deployment*.
 
 ## Chạy
-Yêu cầu Windows + [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+Yêu cầu Windows + [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```bash
 cd AzureFoundryChat
