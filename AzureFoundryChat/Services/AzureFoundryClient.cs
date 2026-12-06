@@ -62,8 +62,8 @@ public class AzureFoundryClient
             var body = new JsonObject
             {
                 ["model"] = _settings.Model.Trim(),
-                ["messages"] = new JsonArray(new JsonObject { ["role"] = "user", ["content"] = "ping" }),
-                ["max_tokens"] = 16
+                ["messages"] = new JsonArray(new JsonObject { ["role"] = "user", ["content"] = "ping" })
+                // Không gửi max_tokens: các model reasoning (gpt-5.x, o-series) chỉ nhận max_completion_tokens.
             };
 
             using var request = CreateRequest(body);
