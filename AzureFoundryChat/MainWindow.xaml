@@ -52,11 +52,44 @@
     </Window.Resources>
 
     <DockPanel>
+        <!-- Danh sách hội thoại đã lưu -->
+        <Border DockPanel.Dock="Left" Width="230" Background="#EDEFF2" BorderBrush="#DDE0E5" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <Button x:Name="NewChatButton" DockPanel.Dock="Top" Content="＋ Cuộc trò chuyện mới" Margin="10"
+                        Padding="8,6" Click="NewChatButton_Click"/>
+                <ListBox x:Name="ConversationList" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="ConversationList_SelectionChanged">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="10,6"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="ContextMenu">
+                                <Setter.Value>
+                                    <ContextMenu>
+                                        <MenuItem Header="Xóa hội thoại" Click="DeleteConversationMenu_Click"/>
+                                    </ContextMenu>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding UpdatedAtText}" FontSize="11" Foreground="#777"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+
         <!-- Thanh trên -->
         <Border DockPanel.Dock="Top" Background="White" BorderBrush="#DDE0E5" BorderThickness="0,0,0,1" Padding="12,8">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                    <Button x:Name="ClearButton" Content="Xóa chat" Margin="0,0,8,0" Click="ClearButton_Click"/>
+                    <Button x:Name="ClearButton" Content="Xóa hội thoại" Margin="0,0,8,0" Click="ClearButton_Click"/>
                     <Button x:Name="SettingsButton" Content="⚙ Cài đặt" Click="SettingsButton_Click"/>
                 </StackPanel>
                 <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="#555" FontSize="13"
