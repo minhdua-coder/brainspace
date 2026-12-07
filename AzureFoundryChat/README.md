@@ -8,6 +8,10 @@
 - Tin nhắn của model được **render markdown**: **in đậm**, *nghiêng*, ~~gạch ngang~~, `code` inline, tiêu đề, danh sách,
   trích dẫn, bảng, link (mở bằng trình duyệt) và **block code** có tên ngôn ngữ + nút *Sao chép*.
   Block ```` ```json ```` (hoặc JSON tự nhận diện) được tô màu, JSON một dòng được tự xuống dòng/thụt lề.
+- Dưới mỗi tin trả lời có nút **⧉ Sao chép markdown** (chép nội dung gốc dạng markdown) và **📌 Ghim**.
+- Panel **📌 Đã ghim** bên phải (kéo thanh giữa để đổi độ rộng, nút *📌 Ghim (n)* ở thanh trên để ẩn/hiện):
+  bấm một mục để cuộn tới tin đó (tin nhấp sáng ngắn), nhấp đúp hoặc bấm ✎ để **đổi tên** (Enter = lưu, Esc = hủy), ✕ để bỏ ghim.
+  Mục ghim gắn với tin trong cuộc chat hiện tại nên sẽ mất khi *Xóa chat* hoặc đóng app.
 - Màn hình **Cài đặt**: `API URL`, `Model`, `API Key` (+ `API Version`) và nút **Test connection**.
 - Cấu hình lưu tại `%APPDATA%\AzureFoundryChat\settings.json`; API Key được mã hóa bằng Windows DPAPI.
 
