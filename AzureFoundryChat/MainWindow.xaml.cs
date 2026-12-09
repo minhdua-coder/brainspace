@@ -38,6 +38,9 @@ public partial class MainWindow : Window
         UpdateStatus();
         UpdatePinUi();
 
+        PromptEditor.Settings = _settings;
+        PromptEditor.OpenSettingsRequested += OpenSettings;
+
         CommandBindings.Add(new CommandBinding(ChatCommands.CopyMarkdown, (_, e) => CopyMarkdown(e.Parameter as ChatMessage)));
         CommandBindings.Add(new CommandBinding(ChatCommands.TogglePin, (_, e) => TogglePin(e.Parameter as ChatMessage)));
         CommandBindings.Add(new CommandBinding(ChatCommands.RenamePin, (_, e) => StartRename(e.Parameter as PinnedItem)));
@@ -74,6 +77,7 @@ public partial class MainWindow : Window
         {
             _settings = dlg.Result;
             SettingsStore.Save(_settings);
+            PromptEditor.Settings = _settings;
             UpdateStatus();
         }
     }
@@ -296,6 +300,7 @@ public partial class MainWindow : Window
 
     private void Window_PreviewDragOver(object sender, DragEventArgs e)
     {
+        if (MainTabs.SelectedIndex != 0) return;   // chỉ đính kèm ở tab chat
         if (e.Data.GetDataPresent(DataFormats.FileDrop))
         {
             e.Effects = DragDropEffects.Copy;
@@ -305,6 +310,7 @@ public partial class MainWindow : Window
 
     private void Window_PreviewDrop(object sender, DragEventArgs e)
     {
+        if (MainTabs.SelectedIndex != 0) return;
         if (e.Data.GetData(DataFormats.FileDrop) is string[] files)
         {
             AddFiles(files);

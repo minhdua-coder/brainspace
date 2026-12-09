@@ -4,6 +4,7 @@
         xmlns:controls="clr-namespace:AzureFoundryChat.Controls"
         xmlns:local="clr-namespace:AzureFoundryChat"
         xmlns:conv="clr-namespace:AzureFoundryChat.Converters"
+        xmlns:views="clr-namespace:AzureFoundryChat.Views"
         Title="Azure Foundry Chat" Height="640" Width="1060" MinHeight="400" MinWidth="700"
         WindowStartupLocation="CenterScreen" Background="#F5F6F8"
         AllowDrop="True" PreviewDragEnter="Window_PreviewDragOver" PreviewDragOver="Window_PreviewDragOver"
@@ -230,78 +231,95 @@
         </DataTemplate>
     </Window.Resources>
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition x:Name="PinColumn" Width="250" MinWidth="160" MaxWidth="480"/>
-        </Grid.ColumnDefinitions>
+    <TabControl x:Name="MainTabs" BorderThickness="0" Background="#F5F6F8" Padding="0">
+        <TabControl.Resources>
+            <Style TargetType="TabItem">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Padding" Value="18,7"/>
+            </Style>
+        </TabControl.Resources>
 
-        <!-- Khu vực chat -->
-        <DockPanel Grid.Column="0">
-            <!-- Thanh trên -->
-            <Border DockPanel.Dock="Top" Background="White" BorderBrush="#DDE0E5" BorderThickness="0,0,0,1" Padding="12,8">
-                <DockPanel>
-                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                        <Button x:Name="PinToggleButton" Content="📌 Ghim (0)" Margin="0,0,8,0" Click="PinToggleButton_Click"
-                                ToolTip="Ẩn / hiện danh sách ghim"/>
-                        <Button x:Name="ClearButton" Content="Xóa chat" Margin="0,0,8,0" Click="ClearButton_Click"/>
-                        <Button x:Name="SettingsButton" Content="⚙ Cài đặt" Click="SettingsButton_Click"/>
-                    </StackPanel>
-                    <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="#555" FontSize="13"
-                               TextTrimming="CharacterEllipsis"/>
-                </DockPanel>
-            </Border>
+        <!-- Tab 1: chat tự do -->
+        <TabItem Header="💬 Chat tự do">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition x:Name="PinColumn" Width="250" MinWidth="160" MaxWidth="480"/>
+            </Grid.ColumnDefinitions>
 
-            <!-- Ô nhập -->
-            <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#DDE0E5" BorderThickness="0,1,0,0" Padding="12">
-                <DockPanel>
-                    <!-- Tệp / ảnh đang chờ gửi -->
-                    <ItemsControl x:Name="PendingList" DockPanel.Dock="Top" Margin="0,0,0,4" Visibility="Collapsed"
-                                  ItemTemplate="{StaticResource PendingAttachmentTemplate}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
-                    </ItemsControl>
+            <!-- Khu vực chat -->
+            <DockPanel Grid.Column="0">
+                <!-- Thanh trên -->
+                <Border DockPanel.Dock="Top" Background="White" BorderBrush="#DDE0E5" BorderThickness="0,0,0,1" Padding="12,8">
                     <DockPanel>
-                        <Button x:Name="AttachButton" DockPanel.Dock="Left" Content="📎" Margin="0,0,10,0" MinWidth="44"
-                                ToolTip="Đính kèm ảnh / tệp. Cũng có thể dán ảnh (Ctrl+V) hoặc kéo thả tệp vào cửa sổ."
-                                Click="AttachButton_Click"/>
-                        <Button x:Name="SendButton" DockPanel.Dock="Right" Content="Gửi" Margin="10,0,0,0"
-                                Background="#0078D4" Foreground="White" BorderBrush="#0078D4" Click="SendButton_Click"/>
-                        <TextBox x:Name="InputBox" MinHeight="40" MaxHeight="140" AcceptsReturn="True" TextWrapping="Wrap"
-                                 VerticalScrollBarVisibility="Auto" FontSize="14" Padding="6"
-                                 PreviewKeyDown="InputBox_PreviewKeyDown"/>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button x:Name="PinToggleButton" Content="📌 Ghim (0)" Margin="0,0,8,0" Click="PinToggleButton_Click"
+                                    ToolTip="Ẩn / hiện danh sách ghim"/>
+                            <Button x:Name="ClearButton" Content="Xóa chat" Margin="0,0,8,0" Click="ClearButton_Click"/>
+                            <Button x:Name="SettingsButton" Content="⚙ Cài đặt" Click="SettingsButton_Click"/>
+                        </StackPanel>
+                        <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="#555" FontSize="13"
+                                   TextTrimming="CharacterEllipsis"/>
                     </DockPanel>
+                </Border>
+
+                <!-- Ô nhập -->
+                <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#DDE0E5" BorderThickness="0,1,0,0" Padding="12">
+                    <DockPanel>
+                        <!-- Tệp / ảnh đang chờ gửi -->
+                        <ItemsControl x:Name="PendingList" DockPanel.Dock="Top" Margin="0,0,0,4" Visibility="Collapsed"
+                                      ItemTemplate="{StaticResource PendingAttachmentTemplate}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <DockPanel>
+                            <Button x:Name="AttachButton" DockPanel.Dock="Left" Content="📎" Margin="0,0,10,0" MinWidth="44"
+                                    ToolTip="Đính kèm ảnh / tệp. Cũng có thể dán ảnh (Ctrl+V) hoặc kéo thả tệp vào cửa sổ."
+                                    Click="AttachButton_Click"/>
+                            <Button x:Name="SendButton" DockPanel.Dock="Right" Content="Gửi" Margin="10,0,0,0"
+                                    Background="#0078D4" Foreground="White" BorderBrush="#0078D4" Click="SendButton_Click"/>
+                            <TextBox x:Name="InputBox" MinHeight="40" MaxHeight="140" AcceptsReturn="True" TextWrapping="Wrap"
+                                     VerticalScrollBarVisibility="Auto" FontSize="14" Padding="6"
+                                     PreviewKeyDown="InputBox_PreviewKeyDown"/>
+                        </DockPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Danh sách tin nhắn -->
+                <ScrollViewer x:Name="ChatScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <ItemsControl x:Name="MessagesList" ItemTemplate="{StaticResource MessageTemplate}"/>
+                </ScrollViewer>
+            </DockPanel>
+
+            <GridSplitter x:Name="PinSplitter" Grid.Column="1" Width="5" HorizontalAlignment="Stretch"
+                          Background="#DDE0E5" ResizeBehavior="PreviousAndNext"/>
+
+            <!-- Cửa sổ nhỏ: danh sách ghim -->
+            <Border x:Name="PinPanel" Grid.Column="2" Background="White">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" Padding="12,10" BorderBrush="#DDE0E5" BorderThickness="0,0,0,1">
+                        <TextBlock Text="📌 Đã ghim" FontWeight="SemiBold" FontSize="14"/>
+                    </Border>
+                    <Grid>
+                        <TextBlock x:Name="PinEmptyText" Margin="12" TextWrapping="Wrap" Foreground="#777" FontSize="12"
+                                   Text="Chưa có mục nào. Bấm “📌 Ghim” dưới một tin trả lời để ghim vào đây. Bấm vào mục để nhảy tới tin đó, nhấp đúp để đổi tên."/>
+                        <ListBox x:Name="PinList" ItemTemplate="{StaticResource PinTemplate}" BorderThickness="0"
+                                 HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 PreviewMouseLeftButtonUp="PinList_PreviewMouseLeftButtonUp"
+                                 MouseDoubleClick="PinList_MouseDoubleClick"
+                                 PreviewKeyDown="PinList_PreviewKeyDown"
+                                 LostKeyboardFocus="PinList_LostKeyboardFocus"/>
+                    </Grid>
                 </DockPanel>
             </Border>
+        </Grid>
+        </TabItem>
 
-            <!-- Danh sách tin nhắn -->
-            <ScrollViewer x:Name="ChatScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <ItemsControl x:Name="MessagesList" ItemTemplate="{StaticResource MessageTemplate}"/>
-            </ScrollViewer>
-        </DockPanel>
-
-        <GridSplitter x:Name="PinSplitter" Grid.Column="1" Width="5" HorizontalAlignment="Stretch"
-                      Background="#DDE0E5" ResizeBehavior="PreviousAndNext"/>
-
-        <!-- Cửa sổ nhỏ: danh sách ghim -->
-        <Border x:Name="PinPanel" Grid.Column="2" Background="White">
-            <DockPanel>
-                <Border DockPanel.Dock="Top" Padding="12,10" BorderBrush="#DDE0E5" BorderThickness="0,0,0,1">
-                    <TextBlock Text="📌 Đã ghim" FontWeight="SemiBold" FontSize="14"/>
-                </Border>
-                <Grid>
-                    <TextBlock x:Name="PinEmptyText" Margin="12" TextWrapping="Wrap" Foreground="#777" FontSize="12"
-                               Text="Chưa có mục nào. Bấm “📌 Ghim” dưới một tin trả lời để ghim vào đây. Bấm vào mục để nhảy tới tin đó, nhấp đúp để đổi tên."/>
-                    <ListBox x:Name="PinList" ItemTemplate="{StaticResource PinTemplate}" BorderThickness="0"
-                             HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                             PreviewMouseLeftButtonUp="PinList_PreviewMouseLeftButtonUp"
-                             MouseDoubleClick="PinList_MouseDoubleClick"
-                             PreviewKeyDown="PinList_PreviewKeyDown"
-                             LostKeyboardFocus="PinList_LostKeyboardFocus"/>
-                </Grid>
-            </DockPanel>
-        </Border>
-    </Grid>
+        <!-- Tab 2: chỉnh sửa prompt gốc -->
+        <TabItem Header="✏ Sửa prompt gốc">
+            <views:PromptEditorView x:Name="PromptEditor"/>
+        </TabItem>
+    </TabControl>
 </Window>

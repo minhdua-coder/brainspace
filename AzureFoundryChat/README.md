@@ -2,7 +2,17 @@
 
 Ứng dụng desktop (.NET 10 + WPF) đơn giản để chat với model triển khai trên **Azure AI Foundry / Azure OpenAI**.
 
-## Tính năng
+## Hai tab
+- **💬 Chat tự do** – chat với model (các tính năng bên dưới).
+- **✏ Sửa prompt gốc** – trình sửa prompt kiểu diff (thiết kế theo artifact “Trình sửa prompt”):
+  - Dán prompt vào ô **Bản chỉnh sửa** (bên phải); **Bản gốc** (bên trái, chỉ đọc) hiện ngay và đối chiếu từng dòng / từng từ:
+    dòng thêm tô xanh, dòng xóa hoặc đã đổi tô đỏ, vạch đỏ đánh dấu chỗ đã xóa dòng, thống kê `+N −M`.
+  - Gõ yêu cầu ở khung **Chat chỉnh sửa** (`Ctrl + Enter` để gửi): model chỉ trả về các thay đổi tối thiểu `find → replace`,
+    app áp lên đúng chỗ, báo đã áp dụng bao nhiêu thay đổi và cho xem chi tiết từng thay đổi (kể cả thay đổi bị từ chối vì không tìm thấy / trùng nhiều chỗ).
+  - Thanh công cụ: **Hoàn tác lần sửa AI**, **Lấy bản sửa làm gốc**, **Bỏ thay đổi**, **Sao chép bản sửa**, **Xoá hết**.
+  - Nội dung tab được lưu tại `%APPDATA%\AzureFoundryChat\prompt-editor.json`. Dùng cùng cấu hình model với tab chat.
+
+## Tính năng chat
 - Giao diện chat: bong bóng tin nhắn, trả lời dạng **streaming**, nút **Dừng**, **Xóa chat**.
   `Enter` = gửi, `Shift+Enter` = xuống dòng.
 - Tin nhắn của model được **render markdown**: **in đậm**, *nghiêng*, ~~gạch ngang~~, `code` inline, tiêu đề, danh sách,
@@ -44,4 +54,5 @@ Lần đầu chạy app tự mở màn hình Cài đặt; nhập thông tin, b�
 - `Services/SettingsStore.cs` – đọc/ghi cấu hình
 - `Services/AttachmentLoader.cs`, `Models/Attachment.cs` – đọc ảnh / tệp đính kèm
 - `Services/MarkdownRenderer.cs`, `Services/JsonHighlighter.cs`, `Controls/MarkdownViewer.cs` – render markdown / JSON
-- `MainWindow.*` – giao diện chat; `SettingsWindow.*` – giao diện cài đặt
+- `Views/PromptEditorView.*` – tab Sửa prompt; `Services/TextDiff.cs`, `Services/PromptPatch.cs`, `Services/PromptEditorStore.cs` – diff, áp patch, lưu trạng thái
+- `MainWindow.*` – cửa sổ chính (2 tab) và tab chat; `SettingsWindow.*` – giao diện cài đặt
