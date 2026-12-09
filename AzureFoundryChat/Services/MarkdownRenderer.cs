@@ -250,6 +250,60 @@ public static class MarkdownRenderer
 
     // ------------------------------------------------------------ code block
 
+    private static readonly Geometry CopyGeometry = Geometry.Parse(
+        "M16,1H4C2.9,1 2,1.9 2,3V17H4V3H16V1ZM19,5H8C6.9,5 6,5.9 6,7V21C6,22.1 6.9,23 8,23H19C20.1,23 21,22.1 21,21V7C21,5.9 20.1,5 19,5ZM19,21H8V7H19V21Z");
+    private static readonly Geometry CheckGeometry = Geometry.Parse(
+        "M9,16.17L4.83,12L3.41,13.41L9,19L21,7L19.59,5.59L9,16.17Z");
+
+    private static ControlTemplate? _flatButtonTemplate;
+    private static ControlTemplate FlatButtonTemplate => _flatButtonTemplate ??= (ControlTemplate)System.Windows.Markup.XamlReader.Parse(
+        "<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' TargetType='Button'>" +
+        "<Border Background='{TemplateBinding Background}' Padding='{TemplateBinding Padding}'>" +
+        "<ContentPresenter HorizontalAlignment='Center' VerticalAlignment='Center'/></Border></ControlTemplate>");
+
+    private static Button BuildCopyButton(string code)
+    {
+        var icon = new System.Windows.Shapes.Path
+        {
+            Data = CopyGeometry, Width = 12, Height = 12, Stretch = Stretch.Uniform,
+            Margin = new Thickness(0, 0, 5, 0), VerticalAlignment = VerticalAlignment.Center
+        };
+        var label = new TextBlock { Text = "Sao chép", FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
+        var content = new StackPanel { Orientation = Orientation.Horizontal };
+        content.Children.Add(icon);
+        content.Children.Add(label);
+
+        var button = new Button
+        {
+            Content = content,
+            Template = FlatButtonTemplate,
+            Background = Brushes.Transparent,
+            Foreground = CodeMuted,
+            BorderThickness = new Thickness(0),
+            Padding = new Thickness(10, 5, 12, 5),
+            MinWidth = 0,
+            Cursor = Cursors.Hand,
+            Focusable = false,
+            ToolTip = "Sao chép đoạn code"
+        };
+        icon.SetBinding(System.Windows.Shapes.Shape.FillProperty,
+            new System.Windows.Data.Binding(nameof(Button.Foreground)) { Source = button });
+
+        button.MouseEnter += (_, _) => button.Foreground = Brushes.White;
+        button.MouseLeave += (_, _) => button.Foreground = CodeMuted;
+        button.Click += async (_, _) =>
+        {
+            bool ok = ClipboardHelper.TrySetText(code);
+            label.Text = ok ? "Đã sao chép" : "Không sao chép được";
+            icon.Data = ok ? CheckGeometry : CopyGeometry;
+            await Task.Delay(1500);
+            label.Text = "Sao chép";
+            icon.Data = CopyGeometry;
+        };
+        return button;
+    }
+
+
     private static BlockUIContainer BuildCodeBlock(string code, string info)
     {
         string lang = info.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault()?.ToLowerInvariant() ?? "";
@@ -285,24 +339,9 @@ public static class MarkdownRenderer
             Document = new FlowDocument(paragraph) { PagePadding = new Thickness(0) }
         };
 
-        // Thanh tiêu đề: tên ngôn ngữ + nút sao chép
-        var copy = new TextBlock
-        {
-            Text = "Sao chép",
-            Foreground = CodeMuted,
-            FontSize = 12,
-            Cursor = Cursors.Hand,
-            Margin = new Thickness(10, 5, 12, 5)
-        };
-        copy.MouseEnter += (_, _) => copy.Foreground = Brushes.White;
-        copy.MouseLeave += (_, _) => copy.Foreground = CodeMuted;
-        copy.MouseLeftButtonUp += async (_, _) =>
-        {
-            try { Clipboard.SetText(code); copy.Text = "Đã sao chép ✓"; }
-            catch { copy.Text = "Không sao chép được"; }
-            await Task.Delay(1500);
-            copy.Text = "Sao chép";
-        };
+        // Thanh tiêu đề: tên ngôn ngữ + nút sao chép.
+        // Phải là Button thật: RichTextBox chiếm chuột để bôi chọn chữ nên TextBlock + MouseLeftButtonUp không nhận được click.
+        var copy = BuildCopyButton(code);
 
         var header = new DockPanel { Background = CodeHeaderBg };
         DockPanel.SetDock(copy, Dock.Right);

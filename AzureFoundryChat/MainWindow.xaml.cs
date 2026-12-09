@@ -81,17 +81,14 @@ public partial class MainWindow : Window
     private async void CopyMarkdown(ChatMessage? message)
     {
         if (message == null) return;
-        try
-        {
-            Clipboard.SetText(message.Content);
-            message.JustCopied = true;
-            await Task.Delay(1500);
-            message.JustCopied = false;
-        }
-        catch (System.Runtime.InteropServices.ExternalException)
+        if (!ClipboardHelper.TrySetText(message.Content))
         {
             MessageBox.Show(this, "Không truy cập được clipboard, hãy thử lại.", "Sao chép", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
         }
+        message.JustCopied = true;
+        await Task.Delay(1500);
+        message.JustCopied = false;
     }
 
     private void TogglePin(ChatMessage? message)
@@ -309,6 +306,7 @@ public partial class MainWindow : Window
         finally
         {
             reply.IsStreaming = false;
+            ScrollToEnd();
             _cts.Dispose();
             _cts = null;
             SendButton.Content = "Gửi";

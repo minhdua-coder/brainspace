@@ -32,11 +32,14 @@ public class ChatMessage : INotifyPropertyChanged
     public bool IsStreaming
     {
         get => _isStreaming;
-        set { _isStreaming = value; OnPropertyChanged(); OnPropertyChanged(nameof(ShowActions)); }
+        set { _isStreaming = value; OnPropertyChanged(); OnPropertyChanged(nameof(IsIdle)); }
     }
 
-    /// <summary>Hiện thanh nút (Sao chép markdown / Ghim) khi tin trả lời đã xong.</summary>
-    public bool ShowActions => UseMarkdown && !IsStreaming;
+    /// <summary>Không còn đang sinh nội dung -> cho phép bấm Sao chép / Ghim.</summary>
+    public bool IsIdle => !IsStreaming;
+
+    /// <summary>Có thanh nút (Sao chép markdown / Ghim) dưới tin trả lời của model. Luôn hiện để bố cục không nhảy khi trả lời xong.</summary>
+    public bool ShowActions => UseMarkdown;
 
     public bool IsPinned
     {
