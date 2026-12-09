@@ -3,10 +3,14 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:AzureFoundryChat.Controls"
         xmlns:local="clr-namespace:AzureFoundryChat"
+        xmlns:conv="clr-namespace:AzureFoundryChat.Converters"
         Title="Azure Foundry Chat" Height="640" Width="1060" MinHeight="400" MinWidth="700"
-        WindowStartupLocation="CenterScreen" Background="#F5F6F8">
+        WindowStartupLocation="CenterScreen" Background="#F5F6F8"
+        AllowDrop="True" PreviewDragEnter="Window_PreviewDragOver" PreviewDragOver="Window_PreviewDragOver"
+        PreviewDrop="Window_PreviewDrop">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <conv:BytesToImageConverter x:Key="BytesToImage"/>
 
         <Style x:Key="BubbleText" TargetType="TextBox">
             <Setter Property="IsReadOnly" Value="True"/>
@@ -48,6 +52,54 @@
             </Setter>
         </Style>
 
+        <!-- Tệp / ảnh đính kèm trong tin đã gửi -->
+        <DataTemplate x:Key="SentAttachmentTemplate">
+            <Grid Margin="0,0,8,8">
+                <Border CornerRadius="6" ClipToBounds="True" ToolTip="{Binding Name}"
+                        Visibility="{Binding IsImage, Converter={StaticResource BoolToVis}}">
+                    <Image Source="{Binding Data, Converter={StaticResource BytesToImage}, ConverterParameter=520}"
+                           MaxHeight="180" MaxWidth="260" Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Border>
+                <Border x:Name="FileBox" CornerRadius="6" Background="#26000000" Padding="8,4">
+                    <TextBlock Foreground="White" TextTrimming="CharacterEllipsis" MaxWidth="260" FontSize="13">
+                        <Run Text="📄 "/><Run Text="{Binding Name, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding SizeText, Mode=OneWay}"/>
+                    </TextBlock>
+                </Border>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsImage}" Value="True">
+                    <Setter TargetName="FileBox" Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- Tệp / ảnh đang chờ gửi (phía trên ô nhập) -->
+        <DataTemplate x:Key="PendingAttachmentTemplate">
+            <Border Margin="0,0,8,6" Padding="4" CornerRadius="6" Background="#F0F2F5"
+                    BorderBrush="#DDE0E5" BorderThickness="1">
+                <StackPanel Orientation="Horizontal">
+                    <Image x:Name="Thumb" Width="44" Height="44" Stretch="UniformToFill" Margin="0,0,6,0"
+                           Source="{Binding Data, Converter={StaticResource BytesToImage}, ConverterParameter=96}"
+                           Visibility="{Binding IsImage, Converter={StaticResource BoolToVis}}"/>
+                    <TextBlock x:Name="FileIcon" Text="📄" FontSize="22" VerticalAlignment="Center" Margin="4,0,6,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" FontSize="12" MaxWidth="150"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding SizeText}" FontSize="11" Foreground="#777"/>
+                    </StackPanel>
+                    <Button Content="✕" Style="{StaticResource ActionButton}" VerticalAlignment="Top" Margin="6,0,0,0"
+                            ToolTip="Bỏ tệp này" Command="{x:Static local:ChatCommands.RemoveAttachment}"
+                            CommandParameter="{Binding}"/>
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding IsImage}" Value="True">
+                    <Setter TargetName="FileIcon" Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
         <!-- Tin nhắn -->
         <DataTemplate x:Key="MessageTemplate">
             <!-- Tin model: bong bóng rộng, render markdown. Tin người dùng / lỗi: chữ thường, canh phải/trái gọn. -->
@@ -55,11 +107,18 @@
                     HorizontalAlignment="Stretch" Background="White"
                     BorderBrush="#DDE0E5" BorderThickness="1">
                 <StackPanel>
+                    <ItemsControl ItemsSource="{Binding Attachments}" ItemTemplate="{StaticResource SentAttachmentTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
                     <Grid>
                         <controls:MarkdownViewer x:Name="Md" Foreground="#1F2328" FontSize="14"
-                                                 Markdown="{Binding Content, Mode=OneWay}"/>
+                                                 Markdown="{Binding Content, Mode=OneWay}"
+                                                 Visibility="{Binding UseMarkdown, Converter={StaticResource BoolToVis}}"/>
                         <TextBox x:Name="Txt" Text="{Binding Content, Mode=OneWay}"
-                                 Style="{StaticResource BubbleText}" Visibility="Collapsed"/>
+                                 Style="{StaticResource BubbleText}"
+                                 Visibility="{Binding ShowPlainText, Converter={StaticResource BoolToVis}}"/>
                     </Grid>
 
                     <!-- Thanh nút cho tin trả lời của model (mờ đi khi model còn đang trả lời) -->
@@ -122,8 +181,6 @@
             </Border>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding UseMarkdown}" Value="False">
-                    <Setter TargetName="Md" Property="Visibility" Value="Collapsed"/>
-                    <Setter TargetName="Txt" Property="Visibility" Value="Visible"/>
                     <Setter TargetName="Bubble" Property="HorizontalAlignment" Value="Left"/>
                     <Setter TargetName="Bubble" Property="MaxWidth" Value="620"/>
                 </DataTrigger>
@@ -199,11 +256,23 @@
             <!-- Ô nhập -->
             <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#DDE0E5" BorderThickness="0,1,0,0" Padding="12">
                 <DockPanel>
-                    <Button x:Name="SendButton" DockPanel.Dock="Right" Content="Gửi" Margin="10,0,0,0"
-                            Background="#0078D4" Foreground="White" BorderBrush="#0078D4" Click="SendButton_Click"/>
-                    <TextBox x:Name="InputBox" MinHeight="40" MaxHeight="140" AcceptsReturn="True" TextWrapping="Wrap"
-                             VerticalScrollBarVisibility="Auto" FontSize="14" Padding="6"
-                             PreviewKeyDown="InputBox_PreviewKeyDown"/>
+                    <!-- Tệp / ảnh đang chờ gửi -->
+                    <ItemsControl x:Name="PendingList" DockPanel.Dock="Top" Margin="0,0,0,4" Visibility="Collapsed"
+                                  ItemTemplate="{StaticResource PendingAttachmentTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                    <DockPanel>
+                        <Button x:Name="AttachButton" DockPanel.Dock="Left" Content="📎" Margin="0,0,10,0" MinWidth="44"
+                                ToolTip="Đính kèm ảnh / tệp. Cũng có thể dán ảnh (Ctrl+V) hoặc kéo thả tệp vào cửa sổ."
+                                Click="AttachButton_Click"/>
+                        <Button x:Name="SendButton" DockPanel.Dock="Right" Content="Gửi" Margin="10,0,0,0"
+                                Background="#0078D4" Foreground="White" BorderBrush="#0078D4" Click="SendButton_Click"/>
+                        <TextBox x:Name="InputBox" MinHeight="40" MaxHeight="140" AcceptsReturn="True" TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto" FontSize="14" Padding="6"
+                                 PreviewKeyDown="InputBox_PreviewKeyDown"/>
+                    </DockPanel>
                 </DockPanel>
             </Border>
 

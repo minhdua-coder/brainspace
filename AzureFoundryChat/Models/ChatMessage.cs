@@ -20,13 +20,19 @@ public class ChatMessage : INotifyPropertyChanged
     public string Content
     {
         get => _content;
-        set { _content = value; OnPropertyChanged(); }
+        set { _content = value; OnPropertyChanged(); OnPropertyChanged(nameof(ShowPlainText)); }
     }
+
+    /// <summary>Tệp / ảnh đính kèm (chỉ có ở tin của người dùng).</summary>
+    public IReadOnlyList<Attachment> Attachments { get; init; } = Array.Empty<Attachment>();
 
     public bool IsUser => Role == "user";
 
     /// <summary>Chỉ tin trả lời của model (không phải lỗi) mới render markdown.</summary>
     public bool UseMarkdown => !IsUser && !IsError;
+
+    /// <summary>Hiện ô chữ thường (tin người dùng / lỗi) — ẩn khi chỉ có đính kèm, không có chữ.</summary>
+    public bool ShowPlainText => !UseMarkdown && Content.Length > 0;
 
     /// <summary>Model đang sinh nội dung cho tin này.</summary>
     public bool IsStreaming

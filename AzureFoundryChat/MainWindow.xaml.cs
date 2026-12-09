@@ -4,7 +4,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Runtime.InteropServices;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using AzureFoundryChat.Models;
 using AzureFoundryChat.Services;
@@ -17,6 +19,7 @@ public partial class MainWindow : Window
 
     private readonly ObservableCollection<ChatMessage> _messages = new();
     private readonly ObservableCollection<PinnedItem> _pins = new();
+    private readonly ObservableCollection<Attachment> _pending = new();
     private AppSettings _settings;
     private CancellationTokenSource? _cts;
 
@@ -26,6 +29,10 @@ public partial class MainWindow : Window
         _settings = SettingsStore.Load();
         MessagesList.ItemsSource = _messages;
         PinList.ItemsSource = _pins;
+        PendingList.ItemsSource = _pending;
+        _pending.CollectionChanged += (_, _) =>
+            PendingList.Visibility = _pending.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        DataObject.AddPastingHandler(InputBox, InputBox_Pasting);
         _messages.CollectionChanged += (_, _) => ScrollToEnd();
         _pins.CollectionChanged += (_, _) => UpdatePinUi();
         UpdateStatus();
@@ -34,6 +41,10 @@ public partial class MainWindow : Window
         CommandBindings.Add(new CommandBinding(ChatCommands.CopyMarkdown, (_, e) => CopyMarkdown(e.Parameter as ChatMessage)));
         CommandBindings.Add(new CommandBinding(ChatCommands.TogglePin, (_, e) => TogglePin(e.Parameter as ChatMessage)));
         CommandBindings.Add(new CommandBinding(ChatCommands.RenamePin, (_, e) => StartRename(e.Parameter as PinnedItem)));
+        CommandBindings.Add(new CommandBinding(ChatCommands.RemoveAttachment, (_, e) =>
+        {
+            if (e.Parameter is Attachment a) _pending.Remove(a);
+        }));
         CommandBindings.Add(new CommandBinding(ChatCommands.RemovePin, (_, e) => RemovePin(e.Parameter as PinnedItem)));
 
         // Lần đầu chạy chưa có cấu hình -> mở cài đặt
@@ -243,6 +254,99 @@ public partial class MainWindow : Window
         return null;
     }
 
+    // ------------------------------------------------------------ đính kèm ảnh / tệp
+
+    private void AttachButton_Click(object sender, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Chọn ảnh hoặc tệp để đính kèm",
+            Multiselect = true,
+            Filter = "Ảnh và tệp văn bản|*.png;*.jpg;*.jpeg;*.gif;*.bmp;*.webp;*.txt;*.md;*.json;*.csv;*.xml;*.yaml;*.yml;*.log;*.cs;*.py;*.js;*.ts;*.html;*.css;*.sql|Tất cả tệp|*.*"
+        };
+        if (dlg.ShowDialog(this) == true) AddFiles(dlg.FileNames);
+    }
+
+    /// <summary>Ctrl+V: dán ảnh (ảnh chụp màn hình...) hoặc tệp đã copy trong Explorer; còn lại dán chữ như bình thường.</summary>
+    private void InputBox_Pasting(object sender, DataObjectPastingEventArgs e)
+    {
+        try
+        {
+            var data = e.DataObject;
+            if (data.GetDataPresent(DataFormats.FileDrop) && data.GetData(DataFormats.FileDrop) is string[] files)
+            {
+                AddFiles(files);
+                e.CancelCommand();
+                return;
+            }
+
+            bool hasText = data.GetDataPresent(DataFormats.UnicodeText) || data.GetDataPresent(DataFormats.Text);
+            bool hasImage = data.GetDataPresent(DataFormats.Bitmap) || data.GetDataPresent(DataFormats.Dib);
+            if (!hasText && hasImage && Clipboard.GetImage() is { } image)
+            {
+                AddClipboardImage(image);
+                e.CancelCommand();
+            }
+        }
+        catch (ExternalException)
+        {
+            // clipboard đang bị app khác giữ: bỏ qua, dán chữ như thường
+        }
+    }
+
+    private void Window_PreviewDragOver(object sender, DragEventArgs e)
+    {
+        if (e.Data.GetDataPresent(DataFormats.FileDrop))
+        {
+            e.Effects = DragDropEffects.Copy;
+            e.Handled = true;
+        }
+    }
+
+    private void Window_PreviewDrop(object sender, DragEventArgs e)
+    {
+        if (e.Data.GetData(DataFormats.FileDrop) is string[] files)
+        {
+            AddFiles(files);
+            e.Handled = true;
+            InputBox.Focus();
+        }
+    }
+
+    private void AddFiles(IEnumerable<string> paths)
+    {
+        var errors = new List<string>();
+        foreach (var path in paths)
+        {
+            if (_pending.Count >= AttachmentLoader.MaxAttachments)
+            {
+                errors.Add($"Tối đa {AttachmentLoader.MaxAttachments} tệp cho mỗi tin nhắn.");
+                break;
+            }
+            var (attachment, error) = AttachmentLoader.LoadFile(path);
+            if (attachment != null) _pending.Add(attachment);
+            else if (error != null) errors.Add(error);
+        }
+        ShowAttachErrors(errors);
+    }
+
+    private void AddClipboardImage(BitmapSource image)
+    {
+        if (_pending.Count >= AttachmentLoader.MaxAttachments)
+        {
+            ShowAttachErrors(new List<string> { $"Tối đa {AttachmentLoader.MaxAttachments} tệp cho mỗi tin nhắn." });
+            return;
+        }
+        try { _pending.Add(AttachmentLoader.FromBitmap(image)); }
+        catch (Exception ex) { ShowAttachErrors(new List<string> { "Không xử lý được ảnh dán: " + ex.Message }); }
+    }
+
+    private void ShowAttachErrors(List<string> errors)
+    {
+        if (errors.Count == 0) return;
+        MessageBox.Show(this, string.Join("\n", errors.Distinct()), "Đính kèm", MessageBoxButton.OK, MessageBoxImage.Warning);
+    }
+
     // ------------------------------------------------------------ chat
 
     private void InputBox_PreviewKeyDown(object sender, KeyEventArgs e)
@@ -264,7 +368,7 @@ public partial class MainWindow : Window
     private async Task SendAsync()
     {
         var text = InputBox.Text.Trim();
-        if (text.Length == 0) return;
+        if (text.Length == 0 && _pending.Count == 0) return;
 
         if (!_settings.IsConfigured)
         {
@@ -275,7 +379,9 @@ public partial class MainWindow : Window
         }
 
         InputBox.Clear();
-        _messages.Add(new ChatMessage { Role = "user", Content = text });
+        var attachments = _pending.ToList();
+        _pending.Clear();
+        _messages.Add(new ChatMessage { Role = "user", Content = text, Attachments = attachments });
         var reply = new ChatMessage { Role = "assistant", IsStreaming = true };
         _messages.Add(reply);
 

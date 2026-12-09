@@ -88,14 +88,10 @@ public class AzureFoundryClient
         IEnumerable<ChatMessage> history,
         [EnumeratorCancellation] CancellationToken ct = default)
     {
-        var messages = new JsonArray();
-        foreach (var m in history.Where(m => !m.IsError))
-            messages.Add(new JsonObject { ["role"] = m.Role, ["content"] = m.Content });
-
         var body = new JsonObject
         {
             ["model"] = _settings.Model.Trim(),
-            ["messages"] = messages,
+            ["messages"] = BuildMessages(history),
             ["stream"] = true
         };
 
@@ -129,6 +125,63 @@ public class AzureFoundryClient
             if (!string.IsNullOrEmpty(piece))
                 yield return piece;
         }
+    }
+
+    /// <summary>
+    /// Dựng mảng "messages". Tin có đính kèm dùng content dạng mảng:
+    /// một phần text (chữ người dùng + nội dung các tệp văn bản) và mỗi ảnh là một phần image_url (data URL base64).
+    /// </summary>
+    public static JsonArray BuildMessages(IEnumerable<ChatMessage> history)
+    {
+        var messages = new JsonArray();
+        foreach (var m in history.Where(m => !m.IsError))
+        {
+            if (!m.IsUser || m.Attachments.Count == 0)
+            {
+                messages.Add(new JsonObject { ["role"] = m.Role, ["content"] = m.Content });
+                continue;
+            }
+
+            var text = new StringBuilder(m.Content);
+            foreach (var file in m.Attachments.Where(a => a.Kind == AttachmentKind.Text))
+            {
+                if (text.Length > 0) text.Append("\n\n");
+                text.Append(FormatTextAttachment(file));
+            }
+
+            var parts = new JsonArray();
+            if (text.Length > 0)
+                parts.Add(new JsonObject { ["type"] = "text", ["text"] = text.ToString() });
+
+            foreach (var image in m.Attachments.Where(a => a.Kind == AttachmentKind.Image))
+            {
+                parts.Add(new JsonObject
+                {
+                    ["type"] = "image_url",
+                    ["image_url"] = new JsonObject
+                    {
+                        ["url"] = $"data:{image.MimeType};base64,{Convert.ToBase64String(image.Data)}"
+                    }
+                });
+            }
+
+            messages.Add(new JsonObject { ["role"] = m.Role, ["content"] = parts });
+        }
+        return messages;
+    }
+
+    /// <summary>Nhúng tệp văn bản vào một code fence (fence dài hơn mọi chuỗi ``` trong nội dung để không bị vỡ).</summary>
+    public static string FormatTextAttachment(Attachment file)
+    {
+        int longest = 0, run = 0;
+        foreach (char c in file.Text)
+        {
+            run = c == '`' ? run + 1 : 0;
+            longest = Math.Max(longest, run);
+        }
+        var fence = new string('`', Math.Max(3, longest + 1));
+        var lang = Path.GetExtension(file.Name).TrimStart('.');
+        return $"Tệp đính kèm: {file.Name}\n{fence}{lang}\n{file.Text}\n{fence}";
     }
 
     private HttpRequestMessage CreateRequest(JsonObject body)

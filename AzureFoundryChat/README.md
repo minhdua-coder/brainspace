@@ -12,6 +12,11 @@
 - Panel **📌 Đã ghim** bên phải (kéo thanh giữa để đổi độ rộng, nút *📌 Ghim (n)* ở thanh trên để ẩn/hiện):
   bấm một mục để cuộn tới tin đó (tin nhấp sáng ngắn), nhấp đúp hoặc bấm ✎ để **đổi tên** (Enter = lưu, Esc = hủy), ✕ để bỏ ghim.
   Mục ghim gắn với tin trong cuộc chat hiện tại nên sẽ mất khi *Xóa chat* hoặc đóng app.
+- **Đính kèm ảnh / tệp**: bấm 📎, **dán ảnh** bằng `Ctrl+V` (ảnh chụp màn hình, ảnh copy từ trình duyệt, tệp copy trong Explorer)
+  hoặc **kéo thả** tệp vào cửa sổ. Tối đa 10 tệp mỗi tin.
+  - Ảnh (png, jpg, gif, bmp, webp) được gửi cho model dạng *vision*; ảnh lớn tự thu nhỏ về tối đa 2048 px. Model/deployment cần hỗ trợ ảnh.
+  - Tệp văn bản / code (txt, md, json, csv, xml, yaml, log, cs, py, js, sql, ...; tối đa 256 KB) được nhúng vào nội dung tin nhắn.
+  - Chưa hỗ trợ pdf, docx, zip...; ảnh đính kèm được gửi lại trong lịch sử ở mỗi lượt hỏi.
 - Màn hình **Cài đặt**: `API URL`, `Model`, `API Key` (+ `API Version`) và nút **Test connection**.
 - Cấu hình lưu tại `%APPDATA%\AzureFoundryChat\settings.json`; API Key được mã hóa bằng Windows DPAPI.
 
@@ -37,5 +42,6 @@ Lần đầu chạy app tự mở màn hình Cài đặt; nhập thông tin, b�
 ## Cấu trúc
 - `Services/AzureFoundryClient.cs` – gọi API (streaming SSE, test kết nối, dựng URL)
 - `Services/SettingsStore.cs` – đọc/ghi cấu hình
+- `Services/AttachmentLoader.cs`, `Models/Attachment.cs` – đọc ảnh / tệp đính kèm
 - `Services/MarkdownRenderer.cs`, `Services/JsonHighlighter.cs`, `Controls/MarkdownViewer.cs` – render markdown / JSON
 - `MainWindow.*` – giao diện chat; `SettingsWindow.*` – giao diện cài đặt
